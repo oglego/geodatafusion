@@ -214,6 +214,7 @@ Below are the spatial SQL functions currently registered by `geodatafusion::regi
 
 | Name | Provider | Description |
 | --- | --- | --- |
+| `ST_Buffer` | `geo` | Computes a 2D geometry covering all points within a distance of a geometry, using rounded joins and end caps. The distance may be a column; PostGIS's `quad_segs` and style arguments are not supported. |
 | `ST_Centroid` | `geo` | Returns the geometric center of mass of a geometry. |
 | `ST_ConcaveHull` | `geo` | Computes a possibly concave geometry containing all input vertices, with `pctconvex` controlling concavity. |
 | `ST_ConvexHull` | `geo` | Computes the smallest convex geometry that encloses all vertices of the input. |

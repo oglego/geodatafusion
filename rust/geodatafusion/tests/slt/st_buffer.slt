@@ -1,0 +1,66 @@
+query BT
+SELECT ST_Area(ST_Buffer(ST_GeomFromText('POINT(0 0)'), 10.0)) BETWEEN 310 AND 315,
+       ST_GeometryType(ST_Buffer(ST_GeomFromText('POINT(0 0)'), 10.0));
+----
+true ST_Polygon
+
+query R
+SELECT ST_Area(ST_Buffer(ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))'), -2.0));
+----
+36.0
+
+query T
+SELECT ST_AsText(ST_Buffer(ST_GeomFromText('POINT(0 0)'), -1.0));
+----
+POLYGON EMPTY
+
+query T
+SELECT ST_AsText(ST_Buffer(ST_GeomFromText('POINT EMPTY'), 1.0));
+----
+POLYGON EMPTY
+
+query T
+SELECT ST_GeometryType(ST_Buffer(ST_GeomFromText('MULTIPOINT((0 0),(100 0))'), 1.0));
+----
+ST_MultiPolygon
+
+query B
+SELECT ST_HasZ(ST_Buffer(ST_GeomFromText('POINT Z (1 2 3)'), 1.0));
+----
+false
+
+query B
+SELECT ST_Buffer(ST_GeomFromText('POINT(0 0)'), NULL) IS NULL;
+----
+true
+
+query B
+SELECT ST_Buffer(ST_GeomFromText(CAST(NULL AS VARCHAR)), 1.0) IS NULL;
+----
+true
+
+query R
+SELECT ST_Area(ST_Buffer(ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))'), d))
+FROM (VALUES (-2.0), (0.0)) AS t(d)
+ORDER BY d;
+----
+36.0
+100.0
+
+query B
+SELECT ST_Area(ST_Buffer(ST_GeomFromText(w), 1.0)) BETWEEN 143.0 AND 143.2
+FROM (VALUES ('POLYGON EMPTY'), ('POLYGON((0 0,10 0,10 10,0 10,0 0))')) AS t(w)
+ORDER BY 1;
+----
+false
+true
+
+query T
+SELECT ST_AsText(ST_Buffer(ST_GeomFromText('GEOMETRYCOLLECTION(POLYGON EMPTY, POINT EMPTY)'), 1.0));
+----
+POLYGON EMPTY
+
+query B
+SELECT ST_Area(ST_Buffer(ST_GeomFromText('GEOMETRYCOLLECTION(POLYGON EMPTY, POINT(0 0))'), 1.0)) BETWEEN 3.0 AND 3.15;
+----
+true

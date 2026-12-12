@@ -1,6 +1,7 @@
 from typing import Literal
 
 __all__ = [
+    "Buffer",
     "Centroid",
     "ConcaveHull",
     "ConvexHull",
@@ -11,6 +12,14 @@ __all__ = [
     "SimplifyPreserveTopology",
     "SimplifyVW",
 ]
+
+class Buffer:
+    def __init__(
+        self,
+        *,
+        coord_type: Literal["interleaved", "separated"] | None = None,
+    ) -> None: ...
+    def __datafusion_scalar_udf__(self) -> object: ...
 
 class Centroid:
     def __init__(

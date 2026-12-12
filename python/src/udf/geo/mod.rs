@@ -15,6 +15,7 @@ pub(crate) fn geo(m: &Bound<PyModule>) -> PyResult<()> {
     m.add_class::<measurement::PyPerimeter>()?;
 
     // processing
+    m.add_class::<processing::PyBuffer>()?;
     m.add_class::<processing::PyCentroid>()?;
     m.add_class::<processing::PyConcaveHull>()?;
     m.add_class::<processing::PyConvexHull>()?;

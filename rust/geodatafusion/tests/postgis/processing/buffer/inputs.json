@@ -1,0 +1,16 @@
+{"schema_version": 1, "cases": [{
+  "id": "buffer-point",
+  "function": "ST_Buffer",
+  "arguments": [
+    {"type": "text", "value": "POINT(0 0)"},
+    {"type": "float64", "value": 10.0},
+    {"type": "text", "value": "ST_Polygon"}
+  ],
+  "result_columns": [
+    {"name": "is_empty", "type": "boolean"},
+    {"name": "area", "type": "float64"},
+    {"name": "type_matches", "type": "boolean"}
+  ],
+  "comparison": {"mode": "float-ulp", "max_ulps": 16},
+  "source": "https://postgis.net/docs/ST_Buffer.html"
+}]}
