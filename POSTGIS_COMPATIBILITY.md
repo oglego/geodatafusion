@@ -15,6 +15,17 @@ geometry type. Existing polygon holes are retained only when `allow_holes=true`,
 3.6 retains source polygon holes even when that flag is false. The point-set algorithm does not
 introduce new holes for point-only inputs.
 
+`ST_Buffer` accepts the two-argument PostGIS signature `ST_Buffer(geometry, distance)` and uses the
+`geo` crate's buffer rather than GEOS. The `quad_segs` and style-parameter arguments are not
+supported, because `geo` does not expose a configurable arc segment count or join/cap style through
+this function. Buffers of points and of polygon corners use the same 8 segments per quadrant as the
+PostGIS default and agree with GEOS to roughly 1e-8 in area on the cases checked; the round end
+caps of lines use slightly fewer vertices than GEOS (about 0.01% smaller area for a length-10 line
+with distance 1), so vertex counts and areas of buffered lines can differ marginally. The buffer is
+computed in 2D and drops Z and M coordinates. Buffering an empty geometry, or buffering a point or
+line with a negative distance, returns `POLYGON EMPTY`; a NULL geometry or distance returns NULL;
+and a non-finite distance (`NaN` or `+/-Infinity`) is an error.
+
 ### Geometry Constructors
 
 | Name                  | Implemented | Description                                                                                                                |
@@ -287,7 +298,7 @@ introduce new holes for point-only inputs.
 
 | Name                        | Implemented | Description                                                                                       |
 | --------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| ST_Buffer                   |             | Computes a geometry covering all points within a given distance from a geometry.                  |
+| ST_Buffer                   | ✅          | Computes a geometry covering all points within a given distance from a geometry.                  |
 | ST_BuildArea                |             | Creates a polygonal geometry formed by the linework of a geometry.                                |
 | ST_Centroid                 | ✅          | Returns the geometric center of a geometry.                                                       |
 | ST_ChaikinSmoothing         |             | Returns a smoothed version of a geometry, using the Chaikin algorithm                             |

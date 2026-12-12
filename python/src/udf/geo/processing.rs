@@ -1,10 +1,11 @@
 use geodatafusion::udf::geo::processing::{
-    Centroid, ConcaveHull, ConvexHull, LineMerge, OrientedEnvelope, PointOnSurface, Simplify,
+    Buffer, Centroid, ConcaveHull, ConvexHull, LineMerge, OrientedEnvelope, PointOnSurface, Simplify,
     SimplifyPreserveTopology, SimplifyVW,
 };
 
 use crate::impl_udf_coord_type_arg;
 
+impl_udf_coord_type_arg!(Buffer, PyBuffer, "Buffer", "geodatafusion.geo");
 impl_udf_coord_type_arg!(Centroid, PyCentroid, "Centroid", "geodatafusion.geo");
 impl_udf_coord_type_arg!(
     ConcaveHull,

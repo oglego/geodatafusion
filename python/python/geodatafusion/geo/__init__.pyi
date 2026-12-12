@@ -9,6 +9,7 @@ __all__ = [
     "DWithin",
     "Length",
     "Perimeter",
+    "Buffer",
     "Centroid",
     "ConcaveHull",
     "ConvexHull",

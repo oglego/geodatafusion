@@ -59,6 +59,7 @@ pub const GROUPS: &[&str] = &[
     "linefrommultipoint",
     "makeenvelope",
     "makeline",
+    "processing/buffer",
     "processing/concave_hull",
     "processing/line_merge",
     "nrings",

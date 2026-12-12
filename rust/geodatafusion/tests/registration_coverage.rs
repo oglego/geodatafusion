@@ -24,7 +24,8 @@ async fn group_registration_applies_coordinate_layout() {
         ),
         (
             geodatafusion::udf::geo::register_with_coord_type,
-            "SELECT ST_Centroid('POINT(1 2)'), ST_Simplify('LINESTRING(0 0,1 1)', 0.1)",
+            "SELECT ST_Buffer('POINT(1 2)', 1), ST_Centroid('POINT(1 2)'), \
+             ST_Simplify('LINESTRING(0 0,1 1)', 0.1)",
         ),
         (
             geodatafusion::udf::geohash::register_with_coord_type,

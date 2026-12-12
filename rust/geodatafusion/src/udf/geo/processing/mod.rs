@@ -1,5 +1,6 @@
 //! Geometry processing and simplification UDFs implemented with [`geo`](https://docs.rs/geo).
 
+mod buffer;
 mod centroid;
 mod concave_hull;
 mod convex_hull;
@@ -8,6 +9,7 @@ mod oriented_envelope;
 mod point_on_surface;
 mod simplify;
 
+pub use buffer::Buffer;
 pub use centroid::Centroid;
 pub use concave_hull::ConcaveHull;
 pub use convex_hull::ConvexHull;
@@ -28,6 +30,7 @@ pub fn register_with_coord_type(
     session_context: &datafusion::prelude::SessionContext,
     coord_type: crate::CoordType,
 ) {
+    session_context.register_udf(Buffer::new(coord_type).into());
     session_context.register_udf(Centroid::new(coord_type).into());
     session_context.register_udf(ConcaveHull::new(coord_type).into());
     session_context.register_udf(ConvexHull::new(coord_type).into());
